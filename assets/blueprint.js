@@ -4,12 +4,12 @@
   var KEY = "meoffice-demo";
   var SCREEN_WIDTH = 1280;
   var ADDRESSES = [
-    [/^\/meplan\//, "/meplan/"],
-    [/^\/entrar\//, "/entrar/"],
-    [/^\/demo\/login\//, "meWork da empresa · login"],
-    [/^\/demo\/inicio\//, "/app/"],
-    [/^\/demo\/carregar\//, "/app/carregar"],
-    [/^\/demo\/editor\//, "/app/editar"]
+    [/\/meplan\//, "/meplan/"],
+    [/\/entrar\//, "/entrar/"],
+    [/\/demo\/login\//, "meWork da empresa · login"],
+    [/\/demo\/inicio\//, "/app/"],
+    [/\/demo\/carregar\//, "/app/carregar"],
+    [/\/demo\/editor\//, "/app/editar"]
   ];
 
   function connected() {
