@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>mePlan | meOffice</title>
+  <link rel="icon" href="../../assets/meplan.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/landing.css">
+  <link rel="stylesheet" href="../../assets/demo.css">
+  <script src="../../assets/demo.js" defer></script>
+</head>
+<body class="ed" data-page="editor">
+  <header class="topbar">
+    <div class="topbar-in app-top">
+      <a class="brand" href="../inicio/" aria-label="Início do meOffice">
+        <img src="../../assets/meoffice-logo-white.svg" alt="" class="brand-suite" width="150" height="27">
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span class="brand-app">mePlan</span>
+      </a>
+      <div class="account">
+        <span class="account-text"><span data-user-name>Gabriel</span><span class="account-sub">Conta meWork · <span data-company>Empresa A</span></span></span>
+        <span class="mw-avatar" data-user-initial aria-hidden="true">G</span>
+        <button type="button" class="account-out" data-logout>Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="ed-bar">
+    <a class="ed-back" href="../inicio/" aria-label="Voltar ao Início">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    </a>
+    <div class="ed-file">
+      <img src="../../assets/meplan.svg" alt="">
+      <div class="recent-name">
+        <span class="ed-name" id="file-name">Planilha sem título.xlsx</span>
+        <span class="ed-status" id="status" role="status">Salvo no meWork</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ed-menu" aria-hidden="true">
+    <span>Arquivo</span><span>Início</span><span>Inserir</span><span>Fórmulas</span><span>Dados</span><span>Exibir</span>
+  </div>
+
+  <div class="ed-formula">
+    <span class="ed-cellref" id="cellref">A1</span>
+    <span aria-hidden="true">fx</span>
+    <span class="ed-fx" id="fx"></span>
+  </div>
+
+  <div class="ed-grid-wrap">
+    <table class="ed-grid" aria-label="Planilha1">
+      <thead><tr><th class="rowh" scope="col"><span class="sr-only">Linha</span></th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="ed-tabs"><span>Planilha1</span></div>
+</body>
+</html>

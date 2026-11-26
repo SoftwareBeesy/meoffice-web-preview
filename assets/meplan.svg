@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="mo-planilhas-plate" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="924">
+      <stop offset="0" stop-color="#f8bb2c"/>
+      <stop offset="0.5" stop-color="#e69b18"/>
+      <stop offset="1" stop-color="#cc7d0c"/>
+    </linearGradient>
+    <linearGradient id="mo-planilhas-gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.38"/>
+      <stop offset="0.42" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="0.43" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="mo-planilhas-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="mo-planilhas-paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#edf0f7"/>
+    </linearGradient>
+    <filter id="mo-planilhas-lift" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#7a4300" flood-opacity="0.38"/>
+    </filter>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185.4" fill="url(#mo-planilhas-plate)"/>
+  <rect x="100" y="100" width="824" height="824" rx="185.4" fill="url(#mo-planilhas-gloss)"/>
+  <rect x="104" y="104" width="816" height="816" rx="181.4" fill="none" stroke="url(#mo-planilhas-rim)" stroke-width="8"/>
+  <g transform="translate(512 512) scale(1.08) translate(-500.0 -524.0)"><g filter="url(#mo-planilhas-lift)"><rect x="284" y="250" width="432" height="548" rx="56" fill="url(#mo-planilhas-paper)"/><rect x="340" y="324" width="320" height="62" rx="16" fill="#3d9a4a"/><rect x="340" y="410" width="96" height="62" rx="14" fill="#3d9a4a" opacity="0.45"/><rect x="452" y="410" width="96" height="62" rx="14" fill="#dde2ec"/><rect x="564" y="410" width="96" height="62" rx="14" fill="#dde2ec"/><rect x="340" y="490" width="96" height="62" rx="14" fill="#3d9a4a" opacity="0.45"/><rect x="452" y="490" width="96" height="62" rx="14" fill="#dde2ec"/><rect x="564" y="490" width="96" height="62" rx="14" fill="#dde2ec"/><rect x="340" y="570" width="96" height="62" rx="14" fill="#3d9a4a" opacity="0.45"/><rect x="452" y="570" width="96" height="62" rx="14" fill="#dde2ec"/><rect x="564" y="570" width="96" height="62" rx="14" fill="#dde2ec"/><rect x="340" y="650" width="96" height="62" rx="14" fill="#3d9a4a" opacity="0.45"/><rect x="452" y="650" width="96" height="62" rx="14" fill="#dde2ec"/><rect x="564" y="650" width="96" height="62" rx="14" fill="#dde2ec"/></g></g>
+</svg>

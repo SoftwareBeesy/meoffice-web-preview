@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Início — mePlan | meOffice</title>
+  <link rel="icon" href="../../assets/meplan.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/landing.css">
+  <link rel="stylesheet" href="../../assets/demo.css">
+  <script src="../../assets/demo.js" defer></script>
+</head>
+<body class="app" data-page="inicio">
+  <header class="topbar">
+    <div class="topbar-in app-top">
+      <a class="brand" href="../inicio/" aria-label="Início do meOffice">
+        <img src="../../assets/meoffice-logo-white.svg" alt="" class="brand-suite" width="150" height="27">
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span class="brand-app">mePlan</span>
+      </a>
+      <div class="account">
+        <span class="account-text"><span data-user-name>Gabriel</span><span class="account-sub">Conta meWork · <span data-company>Empresa A</span></span></span>
+        <span class="mw-avatar" data-user-initial aria-hidden="true">G</span>
+        <button type="button" class="account-out" data-logout>Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mw-body">
+
+    <main class="mw-main">
+      <section class="welcome">
+        <div>
+          <h1>Bem-vindo(a), <span data-user-name>Gabriel</span></h1>
+          <p>Seus arquivos ficam no meWork da <span data-company>Empresa A</span>.</p>
+        </div>
+        <a class="btn btn-primary" id="last" href="../editor/">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>
+          <span>Voltar a <span id="last-name">Orçamento 2027.xlsx</span></span>
+        </a>
+      </section>
+
+      <section class="create" aria-labelledby="t-new">
+        <h2 id="t-new">Criar novo</h2>
+        <ul class="templates">
+          <li>
+            <a class="tpl" href="../editor/?novo=1">
+              <span class="thumb thumb-blank"><svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+              <span class="tpl-name">Planilha em branco</span>
+            </a>
+          </li>
+          <li>
+            <a class="tpl" href="../carregar/">
+              <span class="thumb thumb-blank"><svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg></span>
+              <span class="tpl-name">Carregar arquivo</span>
+            </a>
+          </li>
+          <li>
+            <a class="tpl" href="../editor/?template=orcamento-domestico">
+              <span class="thumb">
+                <svg viewBox="0 0 160 120" aria-hidden="true">
+                  <rect class="t-head" x="0" y="0" width="160" height="18"/>
+                  <rect class="t-lbl" x="12" y="30" width="56" height="8" rx="2"/><rect class="t-num" x="112" y="30" width="36" height="8" rx="2"/>
+                  <rect class="t-lbl" x="12" y="46" width="44" height="8" rx="2"/><rect class="t-num" x="120" y="46" width="28" height="8" rx="2"/>
+                  <rect class="t-lbl" x="12" y="62" width="60" height="8" rx="2"/><rect class="t-num" x="116" y="62" width="32" height="8" rx="2"/>
+                  <rect class="t-lbl" x="12" y="78" width="38" height="8" rx="2"/><rect class="t-num" x="124" y="78" width="24" height="8" rx="2"/>
+                  <rect class="t-line" x="12" y="94" width="136" height="1"/>
+                  <rect class="t-acc" x="12" y="102" width="40" height="8" rx="2"/><rect class="t-acc" x="108" y="102" width="40" height="8" rx="2"/>
+                </svg>
+              </span>
+              <span class="tpl-name">Orçamento doméstico</span>
+            </a>
+          </li>
+          <li>
+            <a class="tpl" href="../editor/?template=fluxo-de-caixa">
+              <span class="thumb">
+                <svg viewBox="0 0 160 120" aria-hidden="true">
+                  <rect class="t-head" x="0" y="0" width="160" height="18"/>
+                  <rect class="t-acc" x="18" y="64" width="14" height="36" rx="2"/><rect class="t-soft" x="36" y="76" width="14" height="24" rx="2"/>
+                  <rect class="t-acc" x="62" y="48" width="14" height="52" rx="2"/><rect class="t-soft" x="80" y="70" width="14" height="30" rx="2"/>
+                  <rect class="t-acc" x="106" y="38" width="14" height="62" rx="2"/><rect class="t-soft" x="124" y="60" width="14" height="40" rx="2"/>
+                  <rect class="t-line" x="12" y="100" width="136" height="1"/>
+                  <rect class="t-lbl" x="12" y="30" width="52" height="8" rx="2"/>
+                </svg>
+              </span>
+              <span class="tpl-name">Fluxo de caixa</span>
+            </a>
+          </li>
+          <li>
+            <a class="tpl" href="../editor/?template=tarefas">
+              <span class="thumb">
+                <svg viewBox="0 0 160 120" aria-hidden="true">
+                  <rect class="t-head" x="0" y="0" width="160" height="18"/>
+                  <rect class="t-acc" x="12" y="27" width="10" height="10" rx="2"/><rect class="t-lbl" x="30" y="28" width="70" height="8" rx="2"/><rect class="t-soft" x="120" y="28" width="28" height="8" rx="4"/>
+                  <rect class="t-acc" x="12" y="45" width="10" height="10" rx="2"/><rect class="t-lbl" x="30" y="46" width="54" height="8" rx="2"/><rect class="t-soft" x="120" y="46" width="28" height="8" rx="4"/>
+                  <rect class="t-box" x="12" y="63" width="10" height="10" rx="2"/><rect class="t-lbl" x="30" y="64" width="64" height="8" rx="2"/><rect class="t-soft" x="120" y="64" width="28" height="8" rx="4"/>
+                  <rect class="t-box" x="12" y="81" width="10" height="10" rx="2"/><rect class="t-lbl" x="30" y="82" width="48" height="8" rx="2"/><rect class="t-soft" x="120" y="82" width="28" height="8" rx="4"/>
+                  <rect class="t-box" x="12" y="99" width="10" height="10" rx="2"/><rect class="t-lbl" x="30" y="100" width="60" height="8" rx="2"/><rect class="t-soft" x="120" y="100" width="28" height="8" rx="4"/>
+                </svg>
+              </span>
+              <span class="tpl-name">Tarefas</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="t-recent">
+        <h2 id="t-recent">Recentes</h2>
+        <ul class="recent-list">
+          <li>
+            <a class="recent-row" href="../editor/?arquivo=Or%C3%A7amento+2027.xlsx&amp;template=orcamento-domestico&amp;pasta=Financeiro">
+              <img src="../../assets/meplan.svg" alt="">
+              <span class="recent-name"><b>Orçamento 2027.xlsx</b><i>hoje, 09:12</i></span>
+              <span class="recent-where">meWork › Financeiro</span>
+            </a>
+          </li>
+          <li>
+            <a class="recent-row" href="../editor/?arquivo=Estoque+loja.xlsx&amp;template=estoque&amp;pasta=Opera%C3%A7%C3%A3o">
+              <img src="../../assets/meplan.svg" alt="">
+              <span class="recent-name"><b>Estoque loja.xlsx</b><i>ontem</i></span>
+              <span class="recent-where">meWork › Operação</span>
+            </a>
+          </li>
+          <li>
+            <a class="recent-row" href="../editor/?arquivo=Folha+de+horas+novembro.xlsx&amp;template=folha-de-horas&amp;pasta=RH">
+              <img src="../../assets/meplan.svg" alt="">
+              <span class="recent-name"><b>Folha de horas novembro.xlsx</b><i>há 2 dias</i></span>
+              <span class="recent-where">meWork › RH</span>
+            </a>
+          </li>
+          <li>
+            <a class="recent-row" href="../editor/?arquivo=Cronograma+lan%C3%A7amento.xlsx&amp;template=cronograma&amp;pasta=Projetos">
+              <img src="../../assets/meplan.svg" alt="">
+              <span class="recent-name"><b>Cronograma lançamento.xlsx</b><i>semana passada</i></span>
+              <span class="recent-where">meWork › Projetos</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

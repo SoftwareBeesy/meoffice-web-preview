@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Carregar arquivo — mePlan | meOffice</title>
+  <link rel="icon" href="../../assets/meplan.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/landing.css">
+  <link rel="stylesheet" href="../../assets/demo.css">
+  <script src="../../assets/demo.js" defer></script>
+</head>
+<body class="app" data-page="carregar">
+  <header class="topbar">
+    <div class="topbar-in app-top">
+      <a class="brand" href="../inicio/" aria-label="Início do meOffice">
+        <img src="../../assets/meoffice-logo-white.svg" alt="" class="brand-suite" width="150" height="27">
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span class="brand-app">mePlan</span>
+      </a>
+      <div class="account">
+        <span class="account-text"><span data-user-name>Gabriel</span><span class="account-sub">Conta meWork · <span data-company>Empresa A</span></span></span>
+        <span class="mw-avatar" data-user-initial aria-hidden="true">G</span>
+        <button type="button" class="account-out" data-logout>Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mw-body">
+
+    <main class="mw-main">
+      <section>
+        <h1>Carregar arquivo</h1>
+        <p class="muted">O arquivo vai para o seu meWork e abre no mePlan.</p>
+      </section>
+
+      <form class="upload-form" id="upload-form" novalidate>
+        <label class="dropzone" id="dropzone">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>
+          <b>Arraste a planilha para cá</b>
+          <span class="muted">ou clique para escolher · .xlsx, .xlsm, .ods ou .csv</span>
+          <input class="sr-only" id="file" type="file" accept=".xlsx,.xlsm,.ods,.csv">
+        </label>
+
+        <div class="picked" id="picked" hidden>
+          <img src="../../assets/meplan.svg" alt="">
+          <span class="recent-name"><b id="picked-name"></b><i id="picked-size"></i></span>
+        </div>
+
+        <label class="field">
+          <span>Salvar em</span>
+          <select class="select" id="folder">
+            <option>Documentos</option>
+            <option>Financeiro</option>
+            <option>Operação</option>
+            <option>Compartilhados comigo</option>
+          </select>
+        </label>
+
+        <p class="error" id="upload-error" role="alert" hidden></p>
+        <div class="progress" id="progress" role="progressbar" aria-label="Envio do arquivo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></div>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary" id="send">Enviar e abrir</button>
+          <a class="btn" href="../inicio/">Cancelar</a>
+        </div>
+      </form>
+    </main>
+  </div>
+</body>
+</html>

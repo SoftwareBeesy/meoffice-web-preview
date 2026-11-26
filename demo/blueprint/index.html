@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Blueprint do meOffice web</title>
+  <link rel="icon" href="../../assets/meplan.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/landing.css">
+  <link rel="stylesheet" href="../../assets/blueprint.css">
+  <script src="../../assets/blueprint.js" defer></script>
+</head>
+<body class="bp">
+  <a class="skip" href="#etapas">Pular para as etapas</a>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="../" aria-label="Telas do meOffice web">
+        <img src="../../assets/meoffice-logo-white.svg" alt="" class="brand-suite" width="150" height="27">
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span class="brand-app">Blueprint</span>
+      </a>
+      <div class="bp-session">
+        <span id="bp-state">Visitante</span>
+        <button type="button" class="btn btn-on-dark" id="bp-reset">Recomeçar como visitante</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap bp-main">
+    <section class="bp-intro" aria-labelledby="t-intro">
+      <h1 id="t-intro">Como o meOffice web funciona</h1>
+      <p class="muted">Aplicação própria do meOffice, fora do meWork. O meWork da empresa é só a conta
+        (login) e onde os arquivos ficam. Cada etapa abaixo mostra o que a pessoa vê e o que acontece por
+        trás. A prévia de cada etapa é a tela de verdade: dá para clicar e seguir o fluxo nela, ou abrir
+        em <b>Tela cheia</b>. O blueprint sempre começa como visitante.</p>
+    </section>
+
+    <nav class="bp-map" aria-label="Etapas">
+      <ol>
+        <li><a href="#e1"><b>1</b>Página pública</a></li>
+        <li><a href="#e2"><b>2</b>E-mail</a></li>
+        <li><a href="#e3"><b>3</b>Empresa</a></li>
+        <li><a href="#e4"><b>4</b>Login meWork</a></li>
+        <li><a href="#e5"><b>5</b>Início</a></li>
+        <li><a href="#e6"><b>6</b>Carregar</a></li>
+        <li><a href="#e7"><b>7</b>Editor</a></li>
+        <li><a href="#e8"><b>8</b>Sair</a></li>
+      </ol>
+    </nav>
+
+    <section class="bp-arch" aria-labelledby="t-arch">
+      <h2 id="t-arch">As peças</h2>
+      <div class="arch">
+        <div class="arch-box arch-user">
+          <h3>Navegador</h3>
+          <p>Páginas e editor do meOffice. Nunca guarda senha nem token do meWork.</p>
+        </div>
+        <span class="arch-arrow" aria-hidden="true">→</span>
+        <div class="arch-box arch-ours">
+          <h3>meOffice web <small>domínio próprio</small></h3>
+          <ul>
+            <li><b>Páginas:</b> <code>/meplan/</code>, <code>/entrar/</code>, <code>/app/</code></li>
+            <li><b>Servidor:</b> sessão de 30 dias em cookie, login OAuth2, repasse de arquivos <code>/api/*</code></li>
+            <li><b>Editor:</b> pacote web do mePlan servido daqui</li>
+          </ul>
+        </div>
+        <span class="arch-arrow" aria-hidden="true">→</span>
+        <div class="arch-col">
+          <div class="arch-box arch-mw">
+            <h3>meWork da empresa</h3>
+            <p>Login, nome da pessoa e arquivos (Nextcloud: OAuth2, OCS, WebDAV).</p>
+          </div>
+          <div class="arch-box arch-mw">
+            <h3>Descoberta <small>SaaS Manager</small></h3>
+            <p>E-mail → empresas em que a pessoa tem conta.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="bp-legend" aria-hidden="true">
+      <span class="lane-key k-person">Pessoa</span>
+      <span class="lane-key k-browser">Navegador</span>
+      <span class="lane-key k-server">Servidor do meOffice</span>
+      <span class="lane-key k-mw">meWork / descoberta</span>
+      <span class="lane-key k-fail">Se der errado</span>
+    </div>
+
+    <div id="etapas" class="bp-steps">
+      <section class="step" id="e1" aria-labelledby="t-e1">
+        <header class="step-head">
+          <span class="step-n">1</span>
+          <div class="step-title">
+            <h2 id="t-e1">Página pública do mePlan</h2>
+            <p><code>/meplan/</code> · D31.4 · sem login</p>
+          </div>
+          <a class="btn btn-primary" href="../../meplan/">Tela cheia</a>
+        </header>
+        <div class="step-body">
+          <figure class="screen">
+            <div class="screen-bar">
+              <span class="screen-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="screen-addr">/meplan/</span>
+              <button type="button" class="screen-reload" aria-label="Recarregar a tela Página pública do mePlan">Recarregar</button>
+            </div>
+            <div class="screen-view">
+              <iframe data-src="../../meplan/" title="Página pública do mePlan" loading="lazy"></iframe>
+            </div>
+          </figure>
+          <dl class="lanes">
+            <dt class="k-person">Pessoa</dt>
+            <dd>Vê o mePlan, o meMail e os modelos. Clica em <b>Criar planilha em branco</b>, <b>Carregar arquivo</b>, num modelo ou em <b>Entrar</b>.</dd>
+            <dt class="k-browser">Navegador</dt>
+            <dd>Página estática. O clique vira <code>/entrar/?app=meplan&amp;intent=…</code> com a intenção: <code>new</code>, <code>upload</code>, <code>template&amp;template=&lt;modelo&gt;</code> ou <code>home</code>.</dd>
+            <dt class="k-server">Servidor do meOffice</dt>
+            <dd>Só entrega os arquivos da página.</dd>
+            <dt class="k-mw">meWork / descoberta</dt>
+            <dd>Nada.</dd>
+            <dt class="k-fail">Se der errado</dt>
+            <dd>Intenção ou modelo desconhecido vira "criar em branco".</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="step" id="e2" aria-labelledby="t-e2">
+        <header class="step-head">
+          <span class="step-n">2</span>
+          <div class="step-title">
+            <h2 id="t-e2">E-mail</h2>
+            <p><code>/entrar/</code> · D31.5</p>
+          </div>
+          <a class="btn btn-primary" href="../../entrar/?app=meplan&amp;intent=template&amp;template=tarefas">Tela cheia</a>
+        </header>
+        <div class="step-body">
+          <figure class="screen">
+            <div class="screen-bar">
+              <span class="screen-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="screen-addr">/entrar/</span>
+              <button type="button" class="screen-reload" aria-label="Recarregar a tela Tela de e-mail">Recarregar</button>
+            </div>
+            <div class="screen-view">
+              <iframe data-src="../../entrar/?app=meplan&amp;intent=template&amp;template=tarefas" title="Tela de e-mail" loading="lazy"></iframe>
+            </div>
+          </figure>
+          <dl class="lanes">
+            <dt class="k-person">Pessoa</dt>
+            <dd>Digita o e-mail do trabalho e clica em <b>Continuar</b>. Não tem código por e-mail.</dd>
+            <dt class="k-browser">Navegador</dt>
+            <dd>Envia <code>POST /lookup { email }</code> para a descoberta.</dd>
+            <dt class="k-server">Servidor do meOffice</dt>
+            <dd>Se a pessoa já está conectada (cookie válido, até 30 dias), <code>/entrar/</code> manda direto para o destino e pula as etapas 2 a 4.</dd>
+            <dt class="k-mw">meWork / descoberta</dt>
+            <dd>Procura o e-mail nas empresas e responde <code>{ tenants: [{ id, name }] }</code>, só com o nome da empresa. Limite de tentativas por IP e por e-mail.</dd>
+            <dt class="k-fail">Se der errado</dt>
+            <dd>Nenhuma empresa: "Não achamos" e link para os planos. Muitas tentativas (<code>429</code>): pede para esperar. Serviço fora: aviso.</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="step" id="e3" aria-labelledby="t-e3">
+        <header class="step-head">
+          <span class="step-n">3</span>
+          <div class="step-title">
+            <h2 id="t-e3">Escolha da empresa</h2>
+            <p><code>/entrar/</code> · D31.5 · só com 2 ou mais empresas</p>
+          </div>
+          <a class="btn btn-primary" href="../../entrar/?app=meplan&amp;intent=new">Tela cheia</a>
+        </header>
+        <div class="step-body">
+          <figure class="screen" data-email="gabriel@empresa.com.br">
+            <div class="screen-bar">
+              <span class="screen-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="screen-addr">/entrar/</span>
+              <button type="button" class="screen-reload" aria-label="Recarregar a tela Escolha da empresa">Recarregar</button>
+            </div>
+            <div class="screen-view">
+              <iframe data-src="../../entrar/?app=meplan&amp;intent=new" title="Escolha da empresa" loading="lazy"></iframe>
+            </div>
+          </figure>
+          <dl class="lanes">
+            <dt class="k-person">Pessoa</dt>
+            <dd>Clica no card da empresa. Com uma empresa só, esta tela não aparece.</dd>
+            <dt class="k-browser">Navegador</dt>
+            <dd>Vai para <code>/auth/start?tenant=&lt;id&gt;&amp;next=/app/…</code>.</dd>
+            <dt class="k-server">Servidor do meOffice</dt>
+            <dd>Confere o <code>id</code> da empresa e o <code>next</code> (só caminhos fixos de <code>/app/</code>), cria <code>state</code> e PKCE e redireciona para o OAuth2 do meWork da empresa.</dd>
+            <dt class="k-mw">meWork / descoberta</dt>
+            <dd>Recebe o pedido de autorização do cliente OAuth2 do meOffice (um por empresa, criado pelo SaaS Manager).</dd>
+            <dt class="k-fail">Se der errado</dt>
+            <dd>Empresa sem cliente OAuth2 ou <code>id</code> inválido: "Avise o suporte meWork".</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="step" id="e4" aria-labelledby="t-e4">
+        <header class="step-head">
+          <span class="step-n">4</span>
+          <div class="step-title">
+            <h2 id="t-e4">Login do meWork</h2>
+            <p>página da empresa · mesmo fundo e cartão da tela de entrada</p>
+          </div>
+          <a class="btn btn-primary" href="../login/?empresa=Empresa+A&amp;next=%2Fapp%2F">Tela cheia</a>
+        </header>
+        <div class="step-body">
+          <figure class="screen">
+            <div class="screen-bar">
+              <span class="screen-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="screen-addr">meWork da empresa</span>
+              <button type="button" class="screen-reload" aria-label="Recarregar a tela Login do meWork">Recarregar</button>
+            </div>
+            <div class="screen-view">
+              <iframe data-src="../login/?empresa=Empresa+A&amp;next=%2Fapp%2Fnovo%3Fmodelo%3Dtarefas" title="Login do meWork" loading="lazy"></iframe>
+            </div>
+          </figure>
+          <dl class="lanes">
+            <dt class="k-person">Pessoa</dt>
+            <dd>Digita a senha do meWork (e o segundo fator, se a empresa usar). É o único login.</dd>
+            <dt class="k-browser">Navegador</dt>
+            <dd>Está no domínio do meWork da empresa. O meOffice não vê a senha.</dd>
+            <dt class="k-server">Servidor do meOffice</dt>
+            <dd>Recebe <code>/auth/callback?code&amp;state</code>, confere o <code>state</code>, troca o <code>code</code> por tokens e guarda no servidor. Cria o cookie de 30 dias (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Lax</code>) e manda para o <code>next</code>.</dd>
+            <dt class="k-mw">meWork / descoberta</dt>
+            <dd>Confere a senha, pede autorização ao meOffice só na primeira vez e devolve para o callback.</dd>
+            <dt class="k-fail">Se der errado</dt>
+            <dd>Pessoa recusa ou <code>state</code> inválido: volta para <code>/entrar/</code> com aviso.</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="step" id="e5" aria-labelledby="t-e5">
+        <header class="step-head">
+          <span class="step-n">5</span>
+          <div class="step-title">
+            <h2 id="t-e5">Início</h2>
+            <p><code>/app/</code> · D31.3 · só quando clicou em Entrar</p>
+          </div>
+          <a class="btn btn-primary" href="../inicio/">Tela cheia</a>
+        </header>
+        <div class="step-body">
+          <figure class="screen">
+            <div class="screen-bar">
+              <span class="screen-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="screen-addr">/app/</span>
+              <button type="button" class="screen-reload" aria-label="Recarregar a tela Início">Recarregar</button>
+            </div>
+            <div class="screen-view">
+              <iframe data-src="../inicio/" title="Início" loading="lazy"></iframe>
+            </div>
+          </figure>
+          <dl class="lanes">
+            <dt class="k-person">Pessoa</dt>
+            <dd>Vê "Bem-vindo(a), {nome}", <b>Voltar a</b> última planilha, criar novo e os recentes. Quem clicou em criar, carregar ou modelo não passa por aqui.</dd>
+            <dt class="k-browser">Navegador</dt>
+            <dd>Pede <code>/api/me</code> e <code>/api/recentes</code>.</dd>
+            <dt class="k-server">Servidor do meOffice</dt>
+            <dd>Nome pelo OCS <code>/ocs/v2.php/cloud/user</code>; recentes pelo WebDAV <code>SEARCH</code> por data, só planilhas; última planilha guardada na sessão.</dd>
+            <dt class="k-mw">meWork / descoberta</dt>
+            <dd>Responde com o nome e os arquivos da pessoa.</dd>
+            <dt class="k-fail">Se der errado</dt>
+            <dd><code>401</code> do meWork (conta removida ou acesso revogado): a sessão acaba e volta para o login. meWork fora do ar: aviso e "tentar de novo".</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="step" id="e6" aria-labelledby="t-e6">
+        <header class="step-head">
+          <span class="step-n">6</span>
+          <div class="step-title">
+            <h2 id="t-e6">Carregar arquivo</h2>
+            <p><code>/app/carregar</code> · D31.6</p>
+          </div>
+          <a class="btn btn-primary" href="../carregar/">Tela cheia</a>
+        </header>
+        <div class="step-body">
+          <figure class="screen">
+            <div class="screen-bar">
+              <span class="screen-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="screen-addr">/app/carregar</span>
+              <button type="button" class="screen-reload" aria-label="Recarregar a tela Carregar arquivo">Recarregar</button>
+            </div>
+            <div class="screen-view">
+              <iframe data-src="../carregar/" title="Carregar arquivo" loading="lazy"></iframe>
+            </div>
+          </figure>
+          <dl class="lanes">
+            <dt class="k-person">Pessoa</dt>
+            <dd>Arrasta ou escolhe a planilha, escolhe a pasta e clica em <b>Enviar e abrir</b>.</dd>
+            <dt class="k-browser">Navegador</dt>
+            <dd>Aceita <code>.xlsx</code>, <code>.xlsm</code>, <code>.ods</code> e <code>.csv</code>; envia para <code>/api/arquivos</code> mostrando o progresso.</dd>
+            <dt class="k-server">Servidor do meOffice</dt>
+            <dd><code>PUT</code> WebDAV na pasta escolhida com <code>If-None-Match: *</code> (não sobrescreve); nome repetido ganha "(2)". Depois abre o editor.</dd>
+            <dt class="k-mw">meWork / descoberta</dt>
+            <dd>Guarda o arquivo na pasta da pessoa.</dd>
+            <dt class="k-fail">Se der errado</dt>
+            <dd>Tipo errado: aviso na tela, nada é enviado. Sem espaço (<code>507</code>): aviso. <code>401</code>: login.</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="step" id="e7" aria-labelledby="t-e7">
+        <header class="step-head">
+          <span class="step-n">7</span>
+          <div class="step-title">
+            <h2 id="t-e7">Editor mePlan</h2>
+            <p><code>/app/novo</code> e <code>/app/editar</code> · D31.7 · na demonstração, uma grade simples ocupa o lugar do mePlan</p>
+          </div>
+          <a class="btn btn-primary" href="../editor/?template=fluxo-de-caixa">Tela cheia</a>
+        </header>
+        <div class="step-body">
+          <figure class="screen">
+            <div class="screen-bar">
+              <span class="screen-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="screen-addr">/app/editar</span>
+              <button type="button" class="screen-reload" aria-label="Recarregar a tela Editor mePlan">Recarregar</button>
+            </div>
+            <div class="screen-view">
+              <iframe data-src="../editor/?template=tarefas" title="Editor mePlan" loading="lazy"></iframe>
+            </div>
+          </figure>
+          <dl class="lanes">
+            <dt class="k-person">Pessoa</dt>
+            <dd>Usa o mePlan completo (faixa de opções, fórmulas, gráficos) embaixo da barra do meOffice. Ao editar vê "Alterações não salvas"; salva com <b>Ctrl+S</b> ou <b>Arquivo › Salvar</b> do mePlan e vê "Salvo no meWork às HH:MM". Na primeira versão não há salvamento automático.</dd>
+            <dt class="k-browser">Navegador</dt>
+            <dd>A página do meOffice carrega o pacote web do mePlan numa moldura do mesmo domínio (<code>?host=parent&amp;author=&lt;nome&gt;</code>), sem modificar o mePlan. Os dois conversam pela ponte <code>gridcraft:*</code> (sequência abaixo); a página avisa ao sair com alterações.</dd>
+            <dt class="k-server">Servidor do meOffice</dt>
+            <dd>Abrir: <code>GET</code> WebDAV com ETag. Salvar: <code>PUT</code> com <code>If-Match</code>. Criar em branco ou por modelo: cria o arquivo no meWork e segue como "abrir". Entrega o pacote web fixado (SHA-256) com <code>script-src 'self' 'wasm-unsafe-eval'</code>.</dd>
+            <dt class="k-mw">meWork / descoberta</dt>
+            <dd>Guarda cada versão; o arquivo continua no meWork da empresa.</dd>
+            <dt class="k-fail">Se der errado</dt>
+            <dd>Alguém mudou o arquivo antes (<code>412</code>): "Substituir" ou "Salvar uma cópia". O mePlan ainda não espera confirmação e se considera salvo; até a ponte ganhar <code>gridcraft:save-ack</code>, a página guarda sozinha o estado "não salvo". mePlan não inicia ou não responde a tempo: aviso e "tentar de novo".</dd>
+          </dl>
+        </div>
+        <div class="seq" aria-labelledby="t-seq">
+          <h3 id="t-seq">Ponte entre a página do meOffice e o mePlan</h3>
+          <ol class="seq-list">
+            <li><span class="seq-who seq-app">mePlan → página</span><span class="seq-call"><code>gridcraft:ready { version }</code></span><span>pronto para receber o arquivo</span></li>
+            <li><span class="seq-who seq-srv">página → servidor</span><span class="seq-call"><code>GET /api/arquivo</code></span><span>bytes e ETag vindos do meWork</span></li>
+            <li><span class="seq-who seq-page">página → mePlan</span><span class="seq-call"><code>gridcraft:open { name, bytes }</code></span><span>abre como no Arquivo › Abrir</span></li>
+            <li><span class="seq-who seq-app">mePlan → página</span><span class="seq-call"><code>gridcraft:dirty { dirty }</code></span><span>"Alterações não salvas" e aviso ao sair</span></li>
+            <li><span class="seq-who seq-app">mePlan → página</span><span class="seq-call"><code>gridcraft:save { name, bytes }</code></span><span>no Ctrl+S, Salvar, Salvar como ou Exportar PDF</span></li>
+            <li><span class="seq-who seq-srv">página → servidor</span><span class="seq-call"><code>PUT /api/arquivo</code> + <code>If-Match</code></span><span><code>204</code> salvo · <code>412</code> conflito</span></li>
+            <li><span class="seq-who seq-app">mePlan → página</span><span class="seq-call"><code>gridcraft:failed { error }</code></span><span>o mePlan não iniciou</span></li>
+          </ol>
+          <p class="muted">A ponte já existe no mePlan (vinda do GridCraft 0.8). meDoc e meSlides esperam as pontes
+            equivalentes do projeto de origem (WordCraft #2919, DeckCraft #983) e ficam fora da D31.</p>
+        </div>
+      </section>
+
+      <section class="step" id="e8" aria-labelledby="t-e8">
+        <header class="step-head">
+          <span class="step-n">8</span>
+          <div class="step-title">
+            <h2 id="t-e8">Sair e fim da sessão</h2>
+            <p>botão <b>Sair</b> na barra · D31.2</p>
+          </div>
+          <a class="btn btn-primary" href="../inicio/">Tela cheia</a>
+        </header>
+        <div class="step-body">
+          <figure class="screen">
+            <div class="screen-bar">
+              <span class="screen-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="screen-addr">/app/ · botão Sair</span>
+              <button type="button" class="screen-reload" aria-label="Recarregar a tela Barra com o botão Sair">Recarregar</button>
+            </div>
+            <div class="screen-view">
+              <iframe data-src="../inicio/" title="Barra com o botão Sair" loading="lazy"></iframe>
+            </div>
+          </figure>
+          <dl class="lanes">
+            <dt class="k-person">Pessoa</dt>
+            <dd>Clica em <b>Sair</b> e volta para a página pública. Sem sair, continua conectada por 30 dias.</dd>
+            <dt class="k-browser">Navegador</dt>
+            <dd>Envia <code>POST /auth/sair</code>.</dd>
+            <dt class="k-server">Servidor do meOffice</dt>
+            <dd>Apaga o cookie e os tokens e revoga o token no meWork. Qualquer <code>401</code> do meWork também encerra a sessão, no mesmo dia.</dd>
+            <dt class="k-mw">meWork / descoberta</dt>
+            <dd>Revoga o token do meOffice.</dd>
+            <dt class="k-fail">Se der errado</dt>
+            <dd>meWork fora na hora de revogar: a sessão do meOffice acaba mesmo assim e o servidor tenta revogar depois.</dd>
+          </dl>
+        </div>
+      </section>
+    </div>
+
+    <section class="bp-block" aria-labelledby="t-api">
+      <h2 id="t-api">Chamadas</h2>
+      <div class="table-wrap">
+        <table class="bp-table">
+          <thead><tr><th scope="col">Chamada</th><th scope="col">Quem atende</th><th scope="col">O que faz</th></tr></thead>
+          <tbody>
+            <tr><td><code>POST /lookup</code></td><td>Descoberta</td><td><code>{ email }</code> → <code>{ tenants: [{ id, name }] }</code>; <code>429</code> ao passar do limite</td></tr>
+            <tr><td><code>GET /auth/start</code></td><td>Servidor</td><td><code>tenant</code> + <code>next</code> → OAuth2 do meWork da empresa</td></tr>
+            <tr><td><code>GET /auth/callback</code></td><td>Servidor</td><td>Troca o <code>code</code>, cria a sessão de 30 dias, manda para o <code>next</code></td></tr>
+            <tr><td><code>POST /auth/sair</code></td><td>Servidor</td><td>Apaga a sessão e revoga o token</td></tr>
+            <tr><td><code>GET /api/me</code></td><td>Servidor → OCS</td><td>Nome e empresa</td></tr>
+            <tr><td><code>GET /api/recentes</code></td><td>Servidor → WebDAV</td><td>Planilhas mais novas primeiro</td></tr>
+            <tr><td><code>PUT /api/arquivos</code></td><td>Servidor → WebDAV</td><td>Carregar arquivo sem sobrescrever</td></tr>
+            <tr><td><code>GET</code> / <code>PUT /api/arquivo</code></td><td>Servidor → WebDAV</td><td>Abrir com ETag e salvar com <code>If-Match</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="bp-block bp-two" aria-label="Regras e pendências">
+      <div>
+        <h2>Regras</h2>
+        <ul class="bp-list">
+          <li>Um login só: e-mail, empresa e senha do meWork.</li>
+          <li>Depois do login, a pessoa cai no que clicou; só <b>Entrar</b> leva ao Início.</li>
+          <li>Senha só na página do meWork; token do meWork só no servidor.</li>
+          <li><code>next</code> só de uma lista fixa de <code>/app/</code> (sem redirecionamento aberto).</li>
+          <li>Conta removida no meWork: sessão acaba no mesmo dia.</li>
+          <li>Créditos de software no Sobre › Licenças do editor, não nas páginas.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Falta decidir (operador)</h2>
+        <ul class="bp-list">
+          <li>Domínio do meOffice web.</li>
+          <li>Onde o servidor roda e em qual linguagem (D31.2).</li>
+          <li>Cliente OAuth2 do meOffice em cada meWork, criado pelo SaaS Manager.</li>
+          <li>Quem constrói a descoberta no SaaS Manager (D31.5).</li>
+          <li>Textos do meMail na página pública (D31.4).</li>
+          <li>Empresa de teste para o gate (D31.8).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bp-block" aria-labelledby="t-tasks">
+      <h2 id="t-tasks">Tarefas da D31</h2>
+      <div class="table-wrap">
+        <table class="bp-table">
+          <thead><tr><th scope="col">Tarefa</th><th scope="col">Entrega</th><th scope="col">Etapas</th></tr></thead>
+          <tbody>
+            <tr><td>D31.1</td><td>Plano e este blueprint</td><td>todas</td></tr>
+            <tr><td>D31.2</td><td>Servidor: sessão, OAuth2, sair</td><td><a href="#e3">3</a>, <a href="#e4">4</a>, <a href="#e8">8</a></td></tr>
+            <tr><td>D31.3</td><td>Início</td><td><a href="#e5">5</a></td></tr>
+            <tr><td>D31.4</td><td>Página pública</td><td><a href="#e1">1</a></td></tr>
+            <tr><td>D31.5</td><td>E-mail, empresa e contrato da descoberta</td><td><a href="#e2">2</a>, <a href="#e3">3</a></td></tr>
+            <tr><td>D31.6</td><td>Carregar arquivo</td><td><a href="#e6">6</a></td></tr>
+            <tr><td>D31.7</td><td>Editor no meOffice web</td><td><a href="#e7">7</a></td></tr>
+            <tr><td>D31.8</td><td>Teste ponta a ponta no laboratório</td><td>todas</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

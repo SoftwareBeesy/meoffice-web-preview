@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Entrar | meWork</title>
+  <link rel="icon" href="../../assets/meplan.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/landing.css">
+  <link rel="stylesheet" href="../../assets/demo.css">
+  <script src="../../assets/demo.js" defer></script>
+</head>
+<body class="signin-page" data-page="login">
+  <main class="signin">
+    <form class="panel form" id="login-form" novalidate>
+      <img class="panel-logo" src="../../assets/mework-logo.svg" alt="meWork">
+      <h1>Entrar em <span id="company">Empresa A</span></h1>
+      <p class="muted">para continuar no meOffice</p>
+      <label class="field">
+        <span>Usuário ou e-mail</span>
+        <input class="input" id="user" type="text" autocomplete="username" required>
+      </label>
+      <label class="field">
+        <span>Senha</span>
+        <input class="input" id="password" type="password" autocomplete="current-password" required>
+      </label>
+      <p class="error" id="login-error" role="alert" hidden></p>
+      <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+    </form>
+  </main>
+</body>
+</html>

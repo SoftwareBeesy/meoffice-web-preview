@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mePlan — planilhas no navegador | meOffice</title>
+  <meta name="description" content="Crie e edite planilhas no navegador e salve tudo no seu meWork.">
+  <link rel="icon" href="../assets/meplan.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/landing.css">
+  <script src="../assets/landing.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="./" aria-label="mePlan, da suíte meOffice">
+        <img src="../assets/meoffice-logo-white.svg" alt="" class="brand-suite" width="150" height="27">
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span class="brand-app">mePlan</span>
+      </a>
+      <a class="btn btn-on-dark" href="../entrar/?app=meplan&amp;intent=home">Entrar</a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero">
+      <div class="wrap hero-in">
+        <img src="../assets/meplan.svg" alt="" class="hero-icon" width="72" height="72">
+        <div class="hero-copy">
+          <h1>mePlan</h1>
+          <p class="lead">Planilhas no navegador, salvas no seu meWork.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="../entrar/?app=meplan&amp;intent=new">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              Criar planilha em branco
+            </a>
+            <a class="btn" href="../entrar/?app=meplan&amp;intent=upload">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>
+              Carregar arquivo
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="t-mail">
+      <div class="wrap">
+        <!-- Provisional copy: the operator approves the meMail texts and link (D31.4). -->
+        <h2 id="t-mail">Experimente o meMail</h2>
+        <ul class="cards">
+          <li class="card">
+            <svg class="card-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <h3>E-mail da empresa</h3>
+            <p>Caixa de entrada com o domínio do seu negócio.</p>
+          </li>
+          <li class="card">
+            <svg class="card-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+            <h3>Agenda junto</h3>
+            <p>Convites e reuniões no mesmo lugar do e-mail.</p>
+          </li>
+          <li class="card">
+            <svg class="card-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+            <h3>Anexos do meWork</h3>
+            <p>Envie planilhas direto dos seus arquivos, sem baixar.</p>
+          </li>
+          <li class="card">
+            <svg class="card-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6"/></svg>
+            <h3>Contatos da equipe</h3>
+            <p>Todos da empresa já cadastrados para você.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="t-modelos">
+      <div class="wrap">
+        <h2 id="t-modelos">Criar com modelos</h2>
+        <div class="chips" role="group" aria-label="Categorias de modelos" hidden>
+          <button type="button" class="chip" data-cat="recomendacoes" aria-pressed="true">Recomendações</button>
+          <button type="button" class="chip" data-cat="orcamento-domestico" aria-pressed="false">Orçamento doméstico</button>
+          <button type="button" class="chip" data-cat="fluxo-de-caixa" aria-pressed="false">Fluxo de caixa</button>
+          <button type="button" class="chip" data-cat="despesas-reembolso" aria-pressed="false">Despesas e reembolso</button>
+          <button type="button" class="chip" data-cat="estoque" aria-pressed="false">Estoque</button>
+          <button type="button" class="chip" data-cat="cronograma" aria-pressed="false">Cronograma</button>
+          <button type="button" class="chip" data-cat="tarefas" aria-pressed="false">Tarefas</button>
+          <button type="button" class="chip" data-cat="folha-de-horas" aria-pressed="false">Folha de horas</button>
+        </div>
+
+        <ul class="templates" aria-live="polite">
+          <li data-cat="*">
+            <a class="tpl" href="../entrar/?app=meplan&amp;intent=new">
+              <span class="thumb thumb-blank">
+                <svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              </span>
+              <span class="tpl-name">Planilha em branco</span>
+            </a>
+          </li>
+          <li data-cat="orcamento-domestico" data-recommended>
+            <a class="tpl" href="../entrar/?app=meplan&amp;intent=template&amp;template=orcamento-domestico">
+              <span class="thumb">
+                <svg viewBox="0 0 160 120" aria-hidden="true">
+                  <rect class="t-head" x="0" y="0" width="160" height="18"/>
+                  <rect class="t-lbl" x="12" y="30" width="56" height="8" rx="2"/><rect class="t-num" x="112" y="30" width="36" height="8" rx="2"/>
+                  <rect class="t-lbl" x="12" y="46" width="44" height="8" rx="2"/><rect class="t-num" x="120" y="46" width="28" height="8" rx="2"/>
+                  <rect class="t-lbl" x="12" y="62" width="60" height="8" rx="2"/><rect class="t-num" x="116" y="62" width="32" height="8" rx="2"/>
+                  <rect class="t-lbl" x="12" y="78" width="38" height="8" rx="2"/><rect class="t-num" x="124" y="78" width="24" height="8" rx="2"/>
+                  <rect class="t-line" x="12" y="94" width="136" height="1"/>
+                  <rect class="t-acc" x="12" y="102" width="40" height="8" rx="2"/><rect class="t-acc" x="108" y="102" width="40" height="8" rx="2"/>
+                </svg>
+              </span>
+              <span class="tpl-name">Orçamento doméstico</span>
+            </a>
+          </li>
+          <li data-cat="fluxo-de-caixa" data-recommended>
+            <a class="tpl" href="../entrar/?app=meplan&amp;intent=template&amp;template=fluxo-de-caixa">
+              <span class="thumb">
+                <svg viewBox="0 0 160 120" aria-hidden="true">
+                  <rect class="t-head" x="0" y="0" width="160" height="18"/>
+                  <rect class="t-acc" x="18" y="64" width="14" height="36" rx="2"/><rect class="t-soft" x="36" y="76" width="14" height="24" rx="2"/>
+                  <rect class="t-acc" x="62" y="48" width="14" height="52" rx="2"/><rect class="t-soft" x="80" y="70" width="14" height="30" rx="2"/>
+                  <rect class="t-acc" x="106" y="38" width="14" height="62" rx="2"/><rect class="t-soft" x="124" y="60" width="14" height="40" rx="2"/>
+                  <rect class="t-line" x="12" y="100" width="136" height="1"/>
+                  <rect class="t-lbl" x="12" y="30" width="52" height="8" rx="2"/>
+                </svg>
+              </span>
+              <span class="tpl-name">Fluxo de caixa</span>
+            </a>
+          </li>
+          <li data-cat="despesas-reembolso">
+            <a class="tpl" href="../entrar/?app=meplan&amp;intent=template&amp;template=despesas-reembolso">
+              <span class="thumb">
+                <svg viewBox="0 0 160 120" aria-hidden="true">
+                  <rect class="t-head" x="0" y="0" width="160" height="18"/>
+                  <rect class="t-lbl" x="12" y="28" width="24" height="8" rx="2"/><rect class="t-lbl" x="44" y="28" width="60" height="8" rx="2"/><rect class="t-num" x="120" y="28" width="28" height="8" rx="2"/>
+                  <rect class="t-lbl" x="12" y="44" width="24" height="8" rx="2"/><rect class="t-lbl" x="44" y="44" width="48" height="8" rx="2"/><rect class="t-num" x="124" y="44" width="24" height="8" rx="2"/>
+                  <rect class="t-lbl" x="12" y="60" width="24" height="8" rx="2"/><rect class="t-lbl" x="44" y="60" width="56" height="8" rx="2"/><rect class="t-num" x="116" y="60" width="32" height="8" rx="2"/>
+                  <rect class="t-lbl" x="12" y="76" width="24" height="8" rx="2"/><rect class="t-lbl" x="44" y="76" width="40" height="8" rx="2"/><rect class="t-num" x="122" y="76" width="26" height="8" rx="2"/>
+                  <rect class="t-soft" x="0" y="94" width="160" height="26"/>
+                  <rect class="t-acc" x="108" y="103" width="40" height="8" rx="2"/>
+                </svg>
+              </span>
+              <span class="tpl-name">Despesas e reembolso</span>
+            </a>
+          </li>
+          <li data-cat="estoque">
+            <a class="tpl" href="../entrar/?app=meplan&amp;intent=template&amp;template=estoque">
+              <span class="thumb">
+                <svg viewBox="0 0 160 120" aria-hidden="true">
+                  <rect class="t-head" x="0" y="0" width="160" height="18"/>
+                  <circle class="t-acc" cx="16" cy="32" r="4"/><rect class="t-lbl" x="28" y="28" width="64" height="8" rx="2"/><rect class="t-num" x="124" y="28" width="24" height="8" rx="2"/>
+                  <circle class="t-acc" cx="16" cy="48" r="4"/><rect class="t-lbl" x="28" y="44" width="52" height="8" rx="2"/><rect class="t-num" x="128" y="44" width="20" height="8" rx="2"/>
+                  <circle class="t-warn" cx="16" cy="64" r="4"/><rect class="t-lbl" x="28" y="60" width="70" height="8" rx="2"/><rect class="t-num" x="132" y="60" width="16" height="8" rx="2"/>
+                  <circle class="t-acc" cx="16" cy="80" r="4"/><rect class="t-lbl" x="28" y="76" width="46" height="8" rx="2"/><rect class="t-num" x="124" y="76" width="24" height="8" rx="2"/>
+                  <circle class="t-warn" cx="16" cy="96" r="4"/><rect class="t-lbl" x="28" y="92" width="58" height="8" rx="2"/><rect class="t-num" x="132" y="92" width="16" height="8" rx="2"/>
+                </svg>
+              </span>
+              <span class="tpl-name">Estoque</span>
+            </a>
+          </li>
+          <li data-cat="cronograma">
+            <a class="tpl" href="../entrar/?app=meplan&amp;intent=template&amp;template=cronograma">
+              <span class="thumb">
+                <svg viewBox="0 0 160 120" aria-hidden="true">
+                  <rect class="t-head" x="0" y="0" width="160" height="18"/>
+                  <rect class="t-lbl" x="8" y="30" width="32" height="8" rx="2"/><rect class="t-acc" x="48" y="29" width="44" height="10" rx="3"/>
+                  <rect class="t-lbl" x="8" y="48" width="28" height="8" rx="2"/><rect class="t-acc" x="72" y="47" width="36" height="10" rx="3"/>
+                  <rect class="t-lbl" x="8" y="66" width="34" height="8" rx="2"/><rect class="t-soft" x="96" y="65" width="40" height="10" rx="3"/>
+                  <rect class="t-lbl" x="8" y="84" width="26" height="8" rx="2"/><rect class="t-soft" x="112" y="83" width="40" height="10" rx="3"/>
+                  <rect class="t-line" x="44" y="24" width="1" height="80"/>
+                </svg>
+              </span>
+              <span class="tpl-name">Cronograma</span>
+            </a>
+          </li>
+          <li data-cat="tarefas" data-recommended>
+            <a class="tpl" href="../entrar/?app=meplan&amp;intent=template&amp;template=tarefas">
+              <span class="thumb">
+                <svg viewBox="0 0 160 120" aria-hidden="true">
+                  <rect class="t-head" x="0" y="0" width="160" height="18"/>
+                  <rect class="t-acc" x="12" y="27" width="10" height="10" rx="2"/><rect class="t-lbl" x="30" y="28" width="70" height="8" rx="2"/><rect class="t-soft" x="120" y="28" width="28" height="8" rx="4"/>
+                  <rect class="t-acc" x="12" y="45" width="10" height="10" rx="2"/><rect class="t-lbl" x="30" y="46" width="54" height="8" rx="2"/><rect class="t-soft" x="120" y="46" width="28" height="8" rx="4"/>
+                  <rect class="t-box" x="12" y="63" width="10" height="10" rx="2"/><rect class="t-lbl" x="30" y="64" width="64" height="8" rx="2"/><rect class="t-soft" x="120" y="64" width="28" height="8" rx="4"/>
+                  <rect class="t-box" x="12" y="81" width="10" height="10" rx="2"/><rect class="t-lbl" x="30" y="82" width="48" height="8" rx="2"/><rect class="t-soft" x="120" y="82" width="28" height="8" rx="4"/>
+                  <rect class="t-box" x="12" y="99" width="10" height="10" rx="2"/><rect class="t-lbl" x="30" y="100" width="60" height="8" rx="2"/><rect class="t-soft" x="120" y="100" width="28" height="8" rx="4"/>
+                </svg>
+              </span>
+              <span class="tpl-name">Tarefas</span>
+            </a>
+          </li>
+          <li data-cat="folha-de-horas" data-recommended>
+            <a class="tpl" href="../entrar/?app=meplan&amp;intent=template&amp;template=folha-de-horas">
+              <span class="thumb">
+                <svg viewBox="0 0 160 120" aria-hidden="true">
+                  <rect class="t-head" x="0" y="0" width="160" height="18"/>
+                  <rect class="t-lbl" x="8" y="28" width="28" height="8" rx="2"/>
+                  <rect class="t-soft" x="44" y="26" width="18" height="12" rx="2"/><rect class="t-soft" x="66" y="26" width="18" height="12" rx="2"/><rect class="t-soft" x="88" y="26" width="18" height="12" rx="2"/><rect class="t-soft" x="110" y="26" width="18" height="12" rx="2"/><rect class="t-soft" x="132" y="26" width="18" height="12" rx="2"/>
+                  <rect class="t-lbl" x="8" y="48" width="24" height="8" rx="2"/>
+                  <rect class="t-box" x="44" y="46" width="18" height="12" rx="2"/><rect class="t-box" x="66" y="46" width="18" height="12" rx="2"/><rect class="t-box" x="88" y="46" width="18" height="12" rx="2"/><rect class="t-box" x="110" y="46" width="18" height="12" rx="2"/><rect class="t-box" x="132" y="46" width="18" height="12" rx="2"/>
+                  <rect class="t-lbl" x="8" y="68" width="30" height="8" rx="2"/>
+                  <rect class="t-box" x="44" y="66" width="18" height="12" rx="2"/><rect class="t-box" x="66" y="66" width="18" height="12" rx="2"/><rect class="t-box" x="88" y="66" width="18" height="12" rx="2"/><rect class="t-box" x="110" y="66" width="18" height="12" rx="2"/><rect class="t-box" x="132" y="66" width="18" height="12" rx="2"/>
+                  <rect class="t-line" x="8" y="90" width="144" height="1"/>
+                  <rect class="t-acc" x="8" y="100" width="30" height="8" rx="2"/><rect class="t-acc" x="118" y="100" width="32" height="8" rx="2"/>
+                </svg>
+              </span>
+              <span class="tpl-name">Folha de horas</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

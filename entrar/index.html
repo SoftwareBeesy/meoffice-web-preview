@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="meoffice-discovery-api" content="">
+  <meta name="meoffice-auth-start" content="/auth/start">
+  <meta name="meoffice-demo" content="on">
+  <title>Entrar com sua conta meWork | meOffice</title>
+  <link rel="icon" href="../assets/meplan.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/landing.css">
+  <script src="../assets/entrar.js" defer></script>
+</head>
+<body class="signin-page">
+  <main class="signin">
+    <div class="panel">
+      <img class="panel-logo" src="../assets/meoffice-lockup.svg" alt="meOffice">
+      <section id="step-email" aria-labelledby="t-email">
+        <h1 id="t-email">Entre com seu e-mail meWork</h1>
+        <p class="muted">Vamos achar a sua empresa no meWork.</p>
+        <form id="form-email" class="form" novalidate>
+          <label class="field">
+            <span>E-mail</span>
+            <input class="input" id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="voce@empresa.com.br" required>
+          </label>
+          <p class="error" id="email-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary btn-block" id="email-submit">Continuar</button>
+        </form>
+      </section>
+
+
+      <section id="step-tenants" aria-labelledby="t-tenants" hidden>
+        <h1 id="t-tenants">Em qual empresa você quer entrar?</h1>
+        <p class="muted">Empresas de <b id="tenants-email"></b> no meWork.</p>
+        <ul class="tenants" id="tenant-list"></ul>
+        <button type="button" class="btn btn-link" id="tenants-change">Trocar e-mail</button>
+      </section>
+
+      <section id="step-none" aria-labelledby="t-none" hidden>
+        <h1 id="t-none">Não achamos uma empresa meWork com esse e-mail</h1>
+        <p class="muted">Confira se digitou o e-mail do trabalho ou conheça os planos meWork.</p>
+        <div class="stack">
+          <a class="btn btn-primary btn-block" href="https://me360.com.br/meWork.html">Ver planos meWork</a>
+          <button type="button" class="btn btn-block" id="none-retry">Usar outro e-mail</button>
+        </div>
+      </section>
+
+    </div>
+    <a class="back-link" href="../meplan/">Voltar para o mePlan</a>
+  </main>
+</body>
+</html>
