@@ -232,7 +232,7 @@
           <span class="step-n">5</span>
           <div class="step-title">
             <h2 id="t-e5">Início</h2>
-            <p><code>/app/</code> · D31.3 · só quando clicou em Entrar</p>
+            <p><code>/app/</code> · D33.1 · só quando clicou em Entrar</p>
           </div>
           <a class="btn btn-primary" href="../inicio/">Tela cheia</a>
         </header>
@@ -251,7 +251,7 @@
             <dt class="k-person">Pessoa</dt>
             <dd>Vê "Bem-vindo(a), {nome}", <b>Voltar a</b> última planilha, criar novo e os recentes. Quem clicou em criar, carregar ou modelo não passa por aqui.</dd>
             <dt class="k-browser">Navegador</dt>
-            <dd>Pede <code>/api/me</code> e <code>/api/recentes</code>.</dd>
+            <dd>Pede <code>/api/me</code> e <code>/api/recent</code>.</dd>
             <dt class="k-server">Servidor do meOffice</dt>
             <dd>Nome pelo OCS <code>/ocs/v2.php/cloud/user</code>; recentes pelo WebDAV <code>SEARCH</code> por data, só planilhas; última planilha guardada na sessão.</dd>
             <dt class="k-mw">meWork / descoberta</dt>
@@ -267,7 +267,7 @@
           <span class="step-n">6</span>
           <div class="step-title">
             <h2 id="t-e6">Carregar arquivo</h2>
-            <p><code>/app/carregar</code> · D31.6</p>
+            <p><code>/app/carregar</code> · D33.3</p>
           </div>
           <a class="btn btn-primary" href="../carregar/">Tela cheia</a>
         </header>
@@ -302,7 +302,7 @@
           <span class="step-n">7</span>
           <div class="step-title">
             <h2 id="t-e7">Editor mePlan</h2>
-            <p><code>/app/novo</code> e <code>/app/editar</code> · D31.7 · na demonstração, uma grade simples ocupa o lugar do mePlan</p>
+            <p><code>/app/novo</code> e <code>/app/editar</code> · D34 · na demonstração, uma grade simples ocupa o lugar do mePlan</p>
           </div>
           <a class="btn btn-primary" href="../editor/?template=fluxo-de-caixa">Tela cheia</a>
         </header>
@@ -351,7 +351,7 @@
           <span class="step-n">8</span>
           <div class="step-title">
             <h2 id="t-e8">Sair e fim da sessão</h2>
-            <p>botão <b>Sair</b> na barra · D31.2</p>
+            <p>botão <b>Sair</b> na barra · D32.3</p>
           </div>
           <a class="btn btn-primary" href="../inicio/">Tela cheia</a>
         </header>
@@ -393,7 +393,7 @@
             <tr><td><code>GET /auth/callback</code></td><td>Servidor</td><td>Troca o <code>code</code>, cria a sessão de 30 dias, manda para o <code>next</code></td></tr>
             <tr><td><code>POST /auth/sair</code></td><td>Servidor</td><td>Apaga a sessão e revoga o token</td></tr>
             <tr><td><code>GET /api/me</code></td><td>Servidor → OCS</td><td>Nome e empresa</td></tr>
-            <tr><td><code>GET /api/recentes</code></td><td>Servidor → WebDAV</td><td>Planilhas mais novas primeiro</td></tr>
+            <tr><td><code>GET /api/recent</code></td><td>Servidor → WebDAV</td><td>Planilhas mais novas primeiro</td></tr>
             <tr><td><code>PUT /api/arquivos</code></td><td>Servidor → WebDAV</td><td>Carregar arquivo sem sobrescrever</td></tr>
             <tr><td><code>GET</code> / <code>PUT /api/arquivo</code></td><td>Servidor → WebDAV</td><td>Abrir com ETag e salvar com <code>If-Match</code></td></tr>
           </tbody>
@@ -417,29 +417,38 @@
         <h2>Falta decidir (operador)</h2>
         <ul class="bp-list">
           <li>Domínio do meOffice web.</li>
-          <li>Onde o servidor roda e em qual linguagem (D31.2).</li>
-          <li>Cliente OAuth2 do meOffice em cada meWork, criado pelo SaaS Manager.</li>
+          <li>Onde o servidor roda e em qual linguagem (D32.1).</li>
+          <li>Cliente OAuth2 do meOffice em cada meWork, criado pelo SaaS Manager (D32.1).</li>
           <li>Quem constrói a descoberta no SaaS Manager (D31.5).</li>
           <li>Textos do meMail na página pública (D31.4).</li>
-          <li>Empresa de teste para o gate (D31.8).</li>
+          <li>Empresa de teste para o gate (D35.2).</li>
         </ul>
       </div>
     </section>
 
     <section class="bp-block" aria-labelledby="t-tasks">
-      <h2 id="t-tasks">Tarefas da D31</h2>
+      <h2 id="t-tasks">Sprints e tarefas</h2>
       <div class="table-wrap">
         <table class="bp-table">
-          <thead><tr><th scope="col">Tarefa</th><th scope="col">Entrega</th><th scope="col">Etapas</th></tr></thead>
+          <thead><tr><th scope="col">Sprint</th><th scope="col">Tarefa</th><th scope="col">Entrega</th><th scope="col">Etapas</th></tr></thead>
           <tbody>
-            <tr><td>D31.1</td><td>Plano e este blueprint</td><td>todas</td></tr>
-            <tr><td>D31.2</td><td>Servidor: sessão, OAuth2, sair</td><td><a href="#e3">3</a>, <a href="#e4">4</a>, <a href="#e8">8</a></td></tr>
-            <tr><td>D31.3</td><td>Início</td><td><a href="#e5">5</a></td></tr>
-            <tr><td>D31.4</td><td>Página pública</td><td><a href="#e1">1</a></td></tr>
-            <tr><td>D31.5</td><td>E-mail, empresa e contrato da descoberta</td><td><a href="#e2">2</a>, <a href="#e3">3</a></td></tr>
-            <tr><td>D31.6</td><td>Carregar arquivo</td><td><a href="#e6">6</a></td></tr>
-            <tr><td>D31.7</td><td>Editor no meOffice web</td><td><a href="#e7">7</a></td></tr>
-            <tr><td>D31.8</td><td>Teste ponta a ponta no laboratório</td><td>todas</td></tr>
+            <tr><td>D31</td><td>D31.1</td><td>Plano e este blueprint</td><td>todas</td></tr>
+            <tr><td>D31</td><td>D31.4</td><td>Página pública</td><td><a href="#e1">1</a></td></tr>
+            <tr><td>D31</td><td>D31.5</td><td>E-mail, empresa e contrato da descoberta</td><td><a href="#e2">2</a>, <a href="#e3">3</a></td></tr>
+            <tr><td>D32</td><td>D32.1</td><td>Onde o servidor roda, linguagem e cliente OAuth2 (operador)</td><td>—</td></tr>
+            <tr><td>D32</td><td>D32.2</td><td>Login da empresa e sessão de 30 dias</td><td><a href="#e3">3</a>, <a href="#e4">4</a></td></tr>
+            <tr><td>D32</td><td>D32.3</td><td>Quem está logado, Sair e fim da sessão no 401</td><td><a href="#e5">5</a>, <a href="#e8">8</a></td></tr>
+            <tr><td>D32</td><td>D32.4</td><td>Encaminhar a descoberta, com limite</td><td><a href="#e2">2</a>, <a href="#e3">3</a></td></tr>
+            <tr><td>D32</td><td>D32.5</td><td>Abrir e gravar arquivo pelo servidor</td><td><a href="#e6">6</a>, <a href="#e7">7</a></td></tr>
+            <tr><td>D33</td><td>D33.1</td><td>Início</td><td><a href="#e5">5</a></td></tr>
+            <tr><td>D33</td><td>D33.2</td><td>Planilhas recentes</td><td><a href="#e5">5</a></td></tr>
+            <tr><td>D33</td><td>D33.3</td><td>Carregar arquivo</td><td><a href="#e6">6</a></td></tr>
+            <tr><td>D34</td><td>D34.1</td><td>Pacote do mePlan fixado e regra de scripts</td><td><a href="#e7">7</a></td></tr>
+            <tr><td>D34</td><td>D34.2</td><td>mePlan na página: moldura, ponte, aviso ao sair</td><td><a href="#e7">7</a></td></tr>
+            <tr><td>D34</td><td>D34.3</td><td>Abrir e gravar no editor</td><td><a href="#e7">7</a></td></tr>
+            <tr><td>D34</td><td>D34.4</td><td>Pedir ao projeto de origem a confirmação de gravar</td><td><a href="#e7">7</a></td></tr>
+            <tr><td>D35</td><td>D35.1</td><td>Roteiro de subida no laboratório</td><td>—</td></tr>
+            <tr><td>D35</td><td>D35.2</td><td>Percorrer o fluxo e gravar as capturas</td><td>todas</td></tr>
           </tbody>
         </table>
       </div>
